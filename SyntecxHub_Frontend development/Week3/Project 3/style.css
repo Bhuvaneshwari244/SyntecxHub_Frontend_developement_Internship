@@ -1,0 +1,48 @@
+:root {
+    --primary: #6366f1;
+    --text: #1e293b;
+    --bg: #f1f5f9;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh; margin: 0;
+}
+
+.tabs-container {
+    background: white; width: 90%; max-width: 550px;
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.tabs-header { display: flex; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
+
+.tab-btn {
+    flex: 1; padding: 15px; border: none; background: none;
+    cursor: pointer; font-weight: 600; color: #64748b;
+    transition: 0.3s; border-bottom: 3px solid transparent;
+}
+
+/* Requirement: Highlight the active tab visually */
+.tab-btn.active {
+    color: var(--primary);
+    border-bottom: 3px solid var(--primary);
+    background: white;
+}
+
+.tabs-content { padding: 30px; min-height: 150px; }
+
+/* Requirement: Smooth transitions between tab content */
+.content {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.content.active { display: block; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,58 @@
+/* Requirement: Smooth color transition effect [cite: 267] */
+:root {
+    --bg-color: #f1f5f9;
+    --text-color: #1e293b;
+    --card-bg: #ffffff;
+    --accent: #6366f1;
+    --transition-speed: 0.4s;
+}
+
+/* Requirement: Change colors dynamically using JavaScript [cite: 264] */
+[data-theme="dark"] {
+    --bg-color: #0f172a;
+    --text-color: #f8fafc;
+    --card-bg: #1e293b;
+}
+
+* {
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh; margin: 0;
+}
+
+/* Toggle Switch Design [cite: 268] */
+.theme-switch-wrapper { display: flex; align-items: center; gap: 10px; margin-bottom: 2rem; }
+
+.theme-switch {
+    display: inline-block; height: 34px; position: relative; width: 60px;
+}
+
+.theme-switch input { display: none; }
+
+.slider {
+    background-color: #ccc; bottom: 0; cursor: pointer; left: 0;
+    position: absolute; right: 0; top: 0; transition: .4s;
+}
+
+.slider:before {
+    background-color: #fff; bottom: 4px; content: ""; height: 26px;
+    left: 4px; position: absolute; transition: .4s; width: 26px; z-index: 2;
+}
+
+input:checked + .slider { background-color: var(--accent); }
+input:checked + .slider:before { transform: translateX(26px); }
+
+.slider.round { border-radius: 34px; }
+.slider.round:before { border-radius: 50%; }
+
+.icon { position: absolute; top: 7px; font-size: 14px; }
+.sun { left: 7px; }
+.moon { right: 7px; }
+
+.card { background: var(--card-bg); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }

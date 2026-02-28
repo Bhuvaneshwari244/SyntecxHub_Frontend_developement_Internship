@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App | Syntecxhub Week 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="weather-card">
+        <div class="search">
+            <input type="text" id="cityInput" placeholder="Enter city name..." spellcheck="false">
+            <button id="searchBtn">🔍</button>
+        </div>
+        <div class="weather" id="weatherInfo" style="display: none;">
+            <img src="https://openweathermap.org/img/wn/10d@2x.png" class="weather-icon" id="icon">
+            <h1 class="temp" id="temp">--°C</h1>
+            <h2 class="city" id="cityName">City Name</h2>
+            <div class="details">
+                <div class="col">
+                    <p class="humidity" id="humidity">--%</p>
+                    <p>Humidity</p>
+                </div>
+                <div class="col">
+                    <p class="wind" id="wind">-- km/h</p>
+                    <p>Wind Speed</p>
+                </div>
+            </div>
+        </div>
+        <div class="error" id="errorMsg" style="display: none;">
+            <p>Invalid city name</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

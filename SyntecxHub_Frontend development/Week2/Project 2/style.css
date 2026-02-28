@@ -1,0 +1,70 @@
+:root {
+    --primary: #6366f1;
+    --text: #1e293b;
+    --bg: #f8fafc;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+.faq-container {
+    width: 90%;
+    max-width: 600px;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.title { text-align: center; margin-bottom: 2rem; color: var(--text); }
+
+.faq-item {
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 10px;
+}
+
+.faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 10px;
+    background: none;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: 0.3s;
+}
+
+.faq-question:hover { color: var(--primary); }
+
+/* Animation Logic */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out; /* Smooth transition  */
+}
+
+.faq-answer p {
+    padding: 0 10px 18px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* State for Open Item */
+.faq-item.active .faq-answer {
+    max-height: 200px; /* Large enough to show content */
+}
+
+.faq-item.active .icon {
+    transform: rotate(45deg); /* Simple visual toggle */
+    color: var(--primary);
+}
